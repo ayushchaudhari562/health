@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMH Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+    <h1>Login here</h1>
+
+    <input 
+      type="text" 
+      id="input" 
+      placeholder="Username or Email" 
+    />
+
+    <input 
+      type="password" 
+      id="pswd" 
+      placeholder="Password" 
+    />
+
+    <div id="buttons">
+      <button id="login-btn" class="btn">Login</button>
+      <button id="signup-btn" class="btn">Signup</button>
+    </div>
+  </div>
+  <div id="popup" class="popup hidden">
+  <div class="popup-box">
+    <h2>Welcome, Login Successful</h2>
+    <p>Redirecting…</p>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

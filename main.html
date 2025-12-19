@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Health Dashboard</title>
+  <link rel="stylesheet" href="sty.css" />
+</head>
+
+<body>
+
+  <!-- Sidebar Navigation -->
+  <div class="comp">
+    <h1 class="nav-item home">Home</h1>
+    <h1 class="nav-item" data-text="Mood">Mood</h1>
+    <h1 class="nav-item" data-text="Listen">Listen</h1>
+    <h1 class="nav-item" data-text="Talk">Talk to us</h1>
+    <h1 class="nav-item" data-text="Suggestion">Suggestion</h1>
+  </div>
+
+  <!-- Popup for Listen and Suggestion -->
+  <div id="popup" class="popup"></div>
+
+  <!-- Home Section -->
+  <div id="homeSection">
+    <div class="home-layout">
+
+      <!-- Left Side: Vinyl Disc and Stats -->
+      <div class="home-left">
+        <div class="circle-chart big vinyl">
+          <div class="vinyl-center"></div>
+        </div>
+
+        <div class="chart-values">
+          <p>😊 Happiness: <span id="happinessVal">60</span>%</p>
+          <p>😌 Calm: <span id="calmVal">55</span>%</p>
+          <p>😟 Stress: <span id="stressVal">35</span>%</p>
+          <p>⚡ Energy: <span id="energyVal">50</span>%</p>
+        </div>
+      </div>
+
+      <!-- Right Side: Video Recommendations -->
+      <div class="home-right">
+        <h3>🎧 Relaxing Videos for You</h3>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/watch?v=9EqrUK7ghho"
+                title="The Stress Expert: Your Brain is Like a Phone Battery"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p>The Stress Expert: Your Brain is Like a Phone Battery</p>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/watch?v=bjvPbfxE3CI"
+                title="If You're Feeling Uncertain & Anxious"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p>If You're Feeling Uncertain & Anxious</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mood Check-in Section -->
+  <div id="moodSection">
+    <h3>🙂 How are you feeling today?</h3>
+
+    <div id="emojiMood">
+      <span data-mood="happy">😊</span>
+      <span data-mood="neutral">😐</span>
+      <span data-mood="sad">😔</span>
+      <span data-mood="stressed">😟</span>
+    </div>
+
+    <p class="soft-hint">
+      This check-in helps us personalize music & suggestions for you 🌿
+    </p>
+
+    <label for="reasonInput">🧠 What affected your mood?</label>
+    <input id="reasonInput" type="text" placeholder="Short answer (optional)" />
+
+    <label for="energyInput">⚡ Energy level</label>
+    <select id="energyInput">
+      <option value="low">Low</option>
+      <option value="medium" selected>Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <label for="sleepInput">😴 Sleep quality</label>
+    <select id="sleepInput">
+      <option value="bad">Bad</option>
+      <option value="okay" selected>Okay</option>
+      <option value="good">Good</option>
+    </select>
+
+    <div class="soft-block">
+      <p>💡 Tip: Even a short walk or deep breathing can help reset your mood.</p>
+    </div>
+
+    <button id="submitMood" type="button">Save Check-in</button>
+  </div>
+
+  <!-- Chatbot Overlay -->
+  <div id="chatbotPopup" class="chatbot-overlay">
+    <div class="chatbot-container">
+      <div class="chatbot-header">
+        <h2>💬 Talk to Us</h2>
+        <button class="close-btn" id="closeChatbot" type="button" aria-label="Close chatbot">✕</button>
+      </div>
+      <div class="chatbot-body">
+        <zapier-interfaces-chatbot-embed
+          is-popup="false"
+          chatbot-id="cmjcpkd16001hgqpbuv6btn8r">
+        </zapier-interfaces-chatbot-embed>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zapier Chatbot Script -->
+  <script async type="module"
+    src="https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js">
+  </script>
+
+  <!-- Main JavaScript -->
+  <script src="main.js"></script>
+</body>
+</html>
